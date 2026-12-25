@@ -1,0 +1,35 @@
+.theme { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; transition:background .2s; }
+.theme:hover { background:var(--line); }
+.theme .sun, [data-theme=dark] .theme .moon { display:none; }
+[data-theme=dark] .theme .sun { display:block; color:#ff925b; }
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --paper:#141514;
+  --ink:#f8f7f2;
+  --grey:#bebeb8;
+  --line:#393a36;
+  --accent:#ff743d;
+}
+[data-theme=dark] .nav a:not([aria-current]):not(:hover) { color:var(--grey); }
+[data-theme=dark] :is(.terminal-button,.secondary,.all-skills) { border-color:#71726e; }
+[data-theme=dark] :is(.primary,.skip) { color:var(--paper); }
+[data-theme=dark] .primary:hover { background:var(--accent); }
+[data-theme=dark] :is(.computer,.disk-art) { mix-blend-mode:normal; }
+[data-theme=dark] .machine img { clip-path:url(#machine-outline); filter:brightness(.91); }
+[data-theme=dark] .disk img { clip-path:url(#disk-outline); filter:brightness(.95); }
+[data-theme=dark] .disk-label { color:#191917; }
+[data-theme=dark] :is(.disk,.machine) { filter:drop-shadow(0 14px 13px #0007); }
+[data-theme=dark] .tape { background:#1e201e; }
+[data-theme=dark] .tech-list li { color:#d8d9d2; }
+[data-theme=dark] .tech-list img { filter:brightness(0) invert(1); }
+[data-theme=dark] :is(.text-link,.all-skills,.computer .callout):hover { color:var(--accent); }
+[data-theme=dark] .skill-tags li { background:#292a27; }
+[data-theme=dark] :is(.interests,#terminal) { --paper:#f8f7f2; --ink:#191917; }
+@media(max-width: 450px) {
+  .top-actions { gap:6px; }
+  .terminal-button { padding-inline:12px; }
+}
+@media(max-width: 350px) {
+  .top-actions { gap:3px; }
+  .terminal-button { padding-inline:9px; }
+}

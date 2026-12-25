@@ -1,0 +1,40 @@
+@keyframes blink-cursor { 0%,55% {opacity:1} 56%,100% {opacity:.1} }
+@keyframes arrive { from { opacity:0; transform:translateY(18px) } to { opacity:1; transform:translateY(0) } }
+@keyframes introduce { from { opacity:0; transform:translateY(.26em) } to { opacity:1; transform:none } }
+@keyframes draw { from { stroke-dashoffset:1 } to { stroke-dashoffset:0 } }
+@keyframes appear { from {opacity:0; transform:scale(.94) translateY(2%)} to {opacity:1; transform:none} }
+@keyframes pop { 0% { scale:0; } 78% { scale:1.15 } 100% { scale:1 } }
+@keyframes twinkle { 0%,100% { scale:.89; rotate:0deg; } 45% { scale:1.13; rotate:90deg; } }
+@keyframes flutter { 0%,100% { translate:0 0; } 47% { translate:0 -1%; } }
+@keyframes turn { 0%,100% { transform:rotate(1deg); } 42% { transform:rotate(-3deg) translateY(-2.75%); } }
+@keyframes eye-blink {
+  0%, 38%, 41%, 44%, 47%, 83%, 86%, 100% { transform:scaleY(1); }
+  39.5%, 45.5%, 84.5% { transform:scaleY(.105); }
+}
+@keyframes power { 0%,100% {opacity:1} 30%,60% {opacity:.55} }
+@keyframes scan {0% { transform:translateY(0) } 82%,100%{transform:translateY(620px)}}
+@keyframes roll { to { transform: translateX(-25%) } }
+@keyframes pixelsIn { from { opacity:.45; translate:0 8px; } to { opacity:1; translate:0 0 } }
+
+.enter { animation:arrive .65s var(--ease) both; }
+.name-row > span { animation:introduce .84s var(--ease) both; animation-delay:.07s; }
+.name-row:nth-child(2) > span { animation-delay:.13s; }
+.roles { animation-delay:.2s; }
+.manifesto { animation-delay:.25s; }
+.actions { animation-delay:.3s; }
+.tinkerer svg path { animation:draw .48s ease .6s both; }
+.hero-art { animation:appear 1s var(--ease) .05s both; }
+.rays { animation: pop .45s ease .62s both; transform-origin: 90% 90%; }
+.callout svg path { stroke-dasharray:1; animation:draw .7s ease-out .48s both; }
+.star { animation: twinkle 5s ease-in-out infinite; }
+.star-right { animation-delay:-2s; }
+.eyes { animation:eye-blink 7.8s ease-in-out infinite; }
+.led { animation:power 1.95s ease-in-out infinite; }
+.scan { animation:scan 5.6s linear infinite; }
+.machine { animation: flutter 6.2s ease-in-out infinite; }
+.tape-track { animation:roll 48s linear infinite; }
+.disk { animation:turn 7s ease-in-out infinite; }
+.arrived { animation:arrive .72s var(--ease) both; }
+.skill-list details[open] .skill-tags { animation:arrive .4s var(--ease); }
+.captions p:not([hidden]) { animation:pixelsIn .34s var(--ease); }
+.nav.open { animation:arrive .3s var(--ease); }
